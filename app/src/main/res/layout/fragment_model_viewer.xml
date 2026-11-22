@@ -1,24 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     android:background="#121212">
 
-    <io.github.sceneview.SceneView
-        android:id="@+id/sceneView"
+    <Spinner
+        android:id="@+id/modelSpinner"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
-    <TextView
-        android:id="@+id/placeholderText"
-        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:gravity="center"
-        android:padding="24dp"
-        android:text="3D model will load here"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp" />
+        android:background="#1E88E5"
+        android:padding="12dp" />
 
-</FrameLayout>
+    <WebView
+        android:id="@+id/modelWebView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>
