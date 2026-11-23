@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # ✈️ Plane App
 
 An Android application with two features: a **3D aircraft model viewer** and a **live animated flight-route map**. No backend, no API key, no database — entirely self-contained.
@@ -414,4 +413,4 @@ For example, to change how the Progress screen looks, edit `fragment_progress.xm
 - Map tiles are downloaded from OpenTopoMap, so the map needs internet access.
 - The 3D viewer loads the `<model-viewer>` JavaScript module from `unpkg.com`.
 - Custom model URLs are HTTPS and need to be reachable by the device.
->>>>>>> f626317 (design and gamification)
+
