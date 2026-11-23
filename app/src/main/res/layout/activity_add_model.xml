@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_add_model.xml
+    Full-screen form for adding a custom 3D model.
+    Root is a ScrollView so the form stays usable when the keyboard is open.
+    Inside sits a single LinearLayout (vertical) — the "linear layout" the user asked for.
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- ── Header ── -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add Custom Model"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Paste the URL of any .glb file and give it a name. It will appear in the model list."
+            android:textColor="#8B949E"
+            android:textSize="14sp"
+            android:lineSpacingMultiplier="1.4"
+            android:layout_marginBottom="32dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#30363D"
+            android:layout_marginBottom="32dp" />
+
+        <!-- ── Model Name field ── -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="MODEL NAME"
+            android:textColor="#4FC3F7"
+            android:textSize="11sp"
+            android:letterSpacing="0.1"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etModelName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="e.g. My Fighter Jet"
+            android:textColor="#E6EDF3"
+            android:textColorHint="#8B949E"
+            android:textSize="16sp"
+            android:padding="14dp"
+            android:background="@drawable/bg_input_field"
+            android:inputType="text"
+            android:maxLines="1"
+            android:imeOptions="actionNext"
+            android:layout_marginBottom="24dp" />
+
+        <!-- ── GLB URL field ── -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="GLB FILE URL"
+            android:textColor="#4FC3F7"
+            android:textSize="11sp"
+            android:letterSpacing="0.1"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/etModelUrl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="https://example.com/model.glb"
+            android:textColor="#E6EDF3"
+            android:textColorHint="#8B949E"
+            android:textSize="16sp"
+            android:padding="14dp"
+            android:background="@drawable/bg_input_field"
+            android:inputType="textUri"
+            android:maxLines="2"
+            android:imeOptions="actionDone"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Inline validation error message (hidden by default) -->
+        <TextView
+            android:id="@+id/tvUrlError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="#FF7B72"
+            android:textSize="13sp"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Hint about valid URLs -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="The URL must end with .glb and start with https://. Free GLB files are available on Sketchfab, NASA 3D Resources, and market.pmnd.rs."
+            android:textColor="#8B949E"
+            android:textSize="13sp"
+            android:lineSpacingMultiplier="1.4"
+            android:layout_marginBottom="40dp" />
+
+        <!-- ── Buttons ── -->
+        <Button
+            android:id="@+id/btnConfirmModel"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Add Model"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:backgroundTint="#1E88E5"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnCancelModel"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Cancel"
+            android:textColor="#8B949E"
+            android:textSize="16sp"
+            android:backgroundTint="#21262D" />
+
+    </LinearLayout>
+
+</ScrollView>

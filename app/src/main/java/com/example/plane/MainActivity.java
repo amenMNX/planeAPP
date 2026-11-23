@@ -29,6 +29,9 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.nav_map) {
                 switchFragment(new LiveMapFragment());
                 return true;
+            } else if (id == R.id.nav_progress) {
+                switchFragment(new ProgressFragment());
+                return true;
             }
             return false;
         });

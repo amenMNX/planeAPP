@@ -265,6 +265,7 @@ public class LiveMapFragment extends Fragment {
                 newRoute.put("destName", destinationName);
                 newRoute.put("destLat", destination.getLatitude());
                 newRoute.put("destLng", destination.getLongitude());
+                newRoute.put("createdAt", System.currentTimeMillis());
                 array.put(newRoute);
 
                 try (FileOutputStream fos = new FileOutputStream(routesFile)) {

@@ -8,4 +8,8 @@
         android:id="@+id/nav_map"
         android:icon="@android:drawable/ic_menu_mapmode"
         android:title="Live Map" />
+    <item
+        android:id="@+id/nav_progress"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="@string/nav_progress" />
 </menu>

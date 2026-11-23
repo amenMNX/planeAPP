@@ -1,3 +1,28 @@
 <resources>
     <string name="app_name">planeAPP</string>
+    <string name="nav_progress">Progress</string>
+    <string name="progress_title">Your flight journey</string>
+    <string name="progress_eyebrow">FLIGHT PROGRESS</string>
+    <string name="progress_subtitle">Every route adds to your journey.</string>
+    <string name="progress_routes_label">Saved routes</string>
+    <string name="progress_countries_label">Countries on saved routes</string>
+    <string name="progress_country_explorer_heading">Country explorer</string>
+    <string name="progress_no_countries">Add a route to start exploring countries.</string>
+    <string name="progress_disclaimer">These stats describe saved routes, not completed real-world flights.</string>
+    <string name="progress_load_error">Could not load your progress. Please try again later.</string>
+    <string name="progress_badges_title">Achievements</string>
+    <string name="badge_first_route_title">First route</string>
+    <string name="badge_first_route_description">Save your first route.</string>
+    <string name="badge_route_collector_title">Route collector</string>
+    <string name="badge_route_collector_description">Save 5 routes.</string>
+    <string name="badge_country_explorer_title">Country explorer</string>
+    <string name="badge_country_explorer_description">Include 5 different countries in your saved routes.</string>
+    <string name="badge_unlocked">Unlocked</string>
+    <string name="badge_locked">Not unlocked yet</string>
+    <string name="badge_route_progress">%1$d of %2$d routes</string>
+    <string name="badge_country_progress">%1$d of %2$d countries</string>
+    <string name="daily_challenge_title">Daily challenge</string>
+    <string name="daily_challenge_description">Add a new route today.</string>
+    <string name="daily_challenge_pending">Not complete yet</string>
+    <string name="daily_challenge_done">Completed - nice work!</string>
 </resources>

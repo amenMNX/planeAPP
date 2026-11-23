@@ -2,4 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="aviation_navy">#0C2340</color>
+    <color name="aviation_blue">#2563EB</color>
+    <color name="aviation_header_text">#D9E7F5</color>
 </resources>
