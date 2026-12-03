@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    bottom_sheet_plane_detail.xml
+    BottomSheet that slides up on long-press of a plane card.
+    Shows: emoji, name, fun fact, "Set as Active" button.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#1A1A2E"
+    android:paddingHorizontal="24dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="32dp">
+
+    <!-- Drag handle -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="20dp"
+        android:background="#444466" />
+
+    <!-- Emoji -->
+    <TextView
+        android:id="@+id/detailEmoji"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="✈️"
+        android:textSize="52sp"
+        android:gravity="center"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Plane name -->
+    <TextView
+        android:id="@+id/detailName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Aeroplane"
+        android:textColor="#D9E7F5"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#2A2A4A"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Fun fact label -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="💡 Did you know?"
+        android:textColor="#F59E0B"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Fun fact content -->
+    <TextView
+        android:id="@+id/detailFunFact"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Fun fact goes here."
+        android:textColor="#A0B4C8"
+        android:textSize="14sp"
+        android:lineSpacingMultiplier="1.4"
+        android:layout_marginBottom="28dp" />
+
+    <!-- Set as Active button -->
+    <Button
+        android:id="@+id/detailSetActiveBtn"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="✈️  Set as Active Plane"
+        android:textColor="#121212"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:backgroundTint="#F59E0B"
+        android:stateListAnimator="@null" />
+
+</LinearLayout>

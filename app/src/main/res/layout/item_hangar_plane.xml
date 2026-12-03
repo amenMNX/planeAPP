@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    item_hangar_plane.xml
+    One plane card in the Hangar grid.
+    Shows: emoji icon, plane name, "NEW" badge (visible only on first view).
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1A1A2E"
+    android:padding="2dp">
+
+    <!-- Main card body -->
+    <LinearLayout
+        android:id="@+id/planeCardBody"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="6dp"
+        android:background="@drawable/bg_plane_card">
+
+        <!-- Plane emoji / icon -->
+        <TextView
+            android:id="@+id/planeEmoji"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="✈️"
+            android:textSize="26sp"
+            android:gravity="center" />
+
+        <!-- Plane name -->
+        <TextView
+            android:id="@+id/planeName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Aeroplane"
+            android:textColor="#D9E7F5"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:layout_marginTop="4dp" />
+
+        <!-- "1st flight" small label (shown when flown) -->
+        <TextView
+            android:id="@+id/planeFlownLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="✓ flown"
+            android:textColor="#F59E0B"
+            android:textSize="8sp"
+            android:visibility="gone"
+            android:layout_marginTop="2dp" />
+
+    </LinearLayout>
+
+    <!-- "NEW" badge — top-right corner, hidden by default -->
+    <TextView
+        android:id="@+id/planeNewBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="3dp"
+        android:text="NEW"
+        android:textColor="#121212"
+        android:textSize="8sp"
+        android:textStyle="bold"
+        android:background="#F59E0B"
+        android:paddingHorizontal="5dp"
+        android:paddingVertical="2dp"
+        android:visibility="gone" />
+
+</FrameLayout>

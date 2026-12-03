@@ -50,6 +50,12 @@ public class ProgressFragment extends Fragment {
     private ProgressBar countryExplorerProgress;
     private TextView dailyChallengeStatusView;
 
+    // XP / Rank views
+    private TextView  xpRankName;
+    private TextView  xpTotal;
+    private ProgressBar xpProgressBar;
+    private TextView  xpNextRankLabel;
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
@@ -67,8 +73,36 @@ public class ProgressFragment extends Fragment {
         routeCollectorProgress = root.findViewById(R.id.routeCollectorProgress);
         countryExplorerProgress = root.findViewById(R.id.countryExplorerProgress);
         dailyChallengeStatusView = root.findViewById(R.id.dailyChallengeStatus);
+
+        xpRankName      = root.findViewById(R.id.xpRankName);
+        xpTotal         = root.findViewById(R.id.xpTotal);
+        xpProgressBar   = root.findViewById(R.id.xpProgressBar);
+        xpNextRankLabel = root.findViewById(R.id.xpNextRankLabel);
+
         loadProgress();
+        loadXp();
         return root;
+    }
+
+    private void loadXp() {
+        ioExecutor.execute(() -> {
+            PlayerRepository.PlayerSnapshot snap =
+                    PlayerRepository.get(requireContext()).read();
+            mainHandler.post(() -> {
+                if (getView() == null) return;
+                xpRankName.setText(snap.rankName());
+                xpTotal.setText(snap.totalXp + " XP");
+                xpProgressBar.setProgress(snap.rankProgress());
+                int toNext = snap.xpToNext();
+                if (toNext < 0) {
+                    xpNextRankLabel.setText(getString(R.string.xp_max_rank));
+                } else {
+                    int nextIdx = PlayerRepository.rankIndexFor(snap.totalXp) + 1;
+                    xpNextRankLabel.setText(getString(R.string.xp_to_next_rank,
+                            toNext, PlayerRepository.RANK_NAMES[nextIdx]));
+                }
+            });
+        });
     }
 
     private void loadProgress() {
@@ -171,6 +205,10 @@ public class ProgressFragment extends Fragment {
         routeCollectorProgress = null;
         countryExplorerProgress = null;
         dailyChallengeStatusView = null;
+        xpRankName = null;
+        xpTotal = null;
+        xpProgressBar = null;
+        xpNextRankLabel = null;
         super.onDestroyView();
     }
 

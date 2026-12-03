@@ -25,4 +25,26 @@
     <string name="daily_challenge_description">Add a new route today.</string>
     <string name="daily_challenge_pending">Not complete yet</string>
     <string name="daily_challenge_done">Completed - nice work!</string>
+
+    <!-- Hangar -->
+    <string name="hangar_title">🛩  My Hangar</string>
+    <string name="hangar_counter">%1$d / %2$d flown</string>
+    <string name="hangar_first_flight_toast">First flight! +50 XP ✈️</string>
+    <string name="hangar_collector_toast">🏆 Collector badge unlocked! All planes flown!</string>
+
+    <!-- XP / Rank -->
+    <string name="xp_to_next_rank">%1$d XP to %2$s</string>
+    <string name="xp_max_rank">🏆 Max rank reached!</string>
+
+    <!-- Plane detail BottomSheet -->
+    <string name="detail_set_active">✈️  Set as Active Plane</string>
+    <string name="detail_fun_fact_label">💡 Did you know?</string>
+
+    <!-- Fun facts — one per bundled plane -->
+    <string name="funfact_aeroplane">The word "aeroplane" comes from Greek "aero" (air) and French "plane" (flat surface). Early pioneers called their machines aeroplanes because the wings were flat planes lifting through air.</string>
+    <string name="funfact_jet">Jet engines work by sucking in air, compressing it, mixing it with fuel, igniting the mixture, and blasting exhaust out the back — the reaction pushes the plane forward at up to 900 km/h.</string>
+    <string name="funfact_airplane1">Modern commercial aircraft cruise at around 10,000 metres altitude — above most weather systems — where the air is so thin a human couldn\'t survive unassisted for more than a couple of minutes.</string>
+    <string name="funfact_airplane2">The wings of a large airliner flex up to 7 metres at the tips during turbulence. This flex is intentional: rigid wings would crack under the stress of flight.</string>
+    <string name="funfact_spaceship">The first reusable spacecraft, NASA\'s Space Shuttle, completed 135 missions between 1981 and 2011, travelling a combined distance of over 870 million kilometres.</string>
+    <string name="funfact_custom">Every plane has a story. This one is yours to discover.</string>
 </resources>

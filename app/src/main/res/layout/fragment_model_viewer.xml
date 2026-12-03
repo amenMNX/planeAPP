@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    fragment_model_viewer.xml
-    Root is a FrameLayout so the FAB can float over the existing LinearLayout.
-    The inner LinearLayout is exactly the original: Spinner on top, WebView fills the rest.
+    fragment_model_viewer.xml  — Gamified Hangar layout
+    Structure:
+      FrameLayout (root, allows FAB to float)
+        └── LinearLayout (vertical)
+              ├── Hangar header  (title + X/5 counter)
+              ├── GridView       (plane cards, 2 columns, ~180dp tall)
+              └── WebView        (3D viewer, fills remaining space)
+        └── FAB (bottom-right, unchanged)
 -->
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -11,20 +16,61 @@
     android:layout_height="match_parent"
     android:background="#121212">
 
-    <!-- ── Original layout preserved exactly ── -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:background="#121212">
 
-        <Spinner
-            android:id="@+id/modelSpinner"
+        <!-- ── Hangar header ───────────────────────────────────────────── -->
+        <LinearLayout
+            android:id="@+id/hangarHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#1E88E5"
-            android:padding="12dp" />
+            android:orientation="horizontal"
+            android:background="@color/aviation_navy"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="10dp"
+            android:gravity="center_vertical">
 
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="🛩  My Hangar"
+                android:textColor="@color/aviation_header_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <!-- "3 / 5 discovered" counter -->
+            <TextView
+                android:id="@+id/hangarCounter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 / 5 flown"
+                android:textColor="#F59E0B"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:background="#1A1A1A"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp" />
+
+        </LinearLayout>
+
+        <!-- ── Plane card grid (2 columns) ──────────────────────────────── -->
+        <GridView
+            android:id="@+id/hangarGrid"
+            android:layout_width="match_parent"
+            android:layout_height="170dp"
+            android:numColumns="5"
+            android:horizontalSpacing="6dp"
+            android:verticalSpacing="6dp"
+            android:padding="8dp"
+            android:background="#0D0D0D"
+            android:stretchMode="columnWidth"
+            android:scrollbars="none" />
+
+        <!-- ── 3D WebView (fills remaining space, unchanged) ─────────── -->
         <WebView
             android:id="@+id/modelWebView"
             android:layout_width="match_parent"
@@ -33,7 +79,7 @@
 
     </LinearLayout>
 
-    <!-- ── + FAB floats in the bottom-right corner ── -->
+    <!-- ── + FAB (unchanged) ─────────────────────────────────────────── -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAddModel"
         android:layout_width="wrap_content"
@@ -42,7 +88,7 @@
         android:layout_margin="24dp"
         android:contentDescription="Add custom model"
         app:srcCompat="@android:drawable/ic_input_add"
-        app:backgroundTint="#1E88E5"
+        app:backgroundTint="@color/aviation_blue"
         app:tint="@android:color/white" />
 
 </FrameLayout>
